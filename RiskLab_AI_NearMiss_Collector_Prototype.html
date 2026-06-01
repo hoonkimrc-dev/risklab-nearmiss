@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>RiskLab AI Near-Miss Collector Prototype</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:40px auto;padding:20px}
+textarea{width:100%;height:120px}
+button{padding:10px 20px}
+.box{border:1px solid #ccc;padding:15px;margin-top:15px}
+</style>
+</head>
+<body>
+<h1>RiskLab AI Near-Miss Collector (Prototype)</h1>
+<p>근접사고 내용을 입력한 뒤 분류 기준 예시를 확인하는 프로토타입입니다.</p>
+
+<textarea id="txt" placeholder="예: 굴착기 후진 중 신호수가 사각지대에 들어감"></textarea>
+<br><br>
+<button onclick="analyze()">분석</button>
+
+<div class="box" id="result"></div>
+
+<script>
+function analyze(){
+ let t=document.getElementById('txt').value;
+ let tags=[];
+ if(t.includes('굴착')||t.includes('중장비')) tags.push('중장비');
+ if(t.includes('크레인')) tags.push('양중작업');
+ if(t.includes('추락')||t.includes('고소')) tags.push('추락위험');
+ if(t.includes('신호')) tags.push('의사소통');
+ if(t.includes('사각')) tags.push('시야확보');
+ if(t.includes('충돌')) tags.push('충돌위험');
+ if(tags.length===0) tags.push('일반 위험신호');
+
+ document.getElementById('result').innerHTML=
+ "<h3>분석 결과</h3>" +
+ "<p><b>분류:</b> "+tags.join(", ")+"</p>" +
+ "<p><b>상태:</b> Near-Miss 보고 접수</p>" +
+ "<p><b>향후 확장:</b> AI 자동분류, PAWI 점수, DCS 대시보드 연동</p>";
+}
+</script>
+</body>
+</html>
